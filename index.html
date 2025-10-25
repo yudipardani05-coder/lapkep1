@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuangan Bulanan Yudi & Gita</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app-container">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Laporan Keuangan Bulanan Yudi & Gita</a>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <!-- Pemilih Bulan -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label for="month-select" class="form-label">Pilih Bulan</label>
+                    <select id="month-select" class="form-select">
+                        <!-- Opsi bulan akan diisi oleh JS -->
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="year-select" class="form-label">Pilih Tahun</label>
+                    <select id="year-select" class="form-select">
+                        <!-- Opsi tahun akan diisi oleh JS -->
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#entry-modal">Tambah Entri</button>
+                    <button class="btn btn-info" id="download-excel">Unduh Excel</button>
+                    <button class="btn btn-secondary ms-2" onclick="window.print()">Cetak</button>
+                </div>
+            </div>
+
+            <!-- Dasbor Ringkasan -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Pemasukan</h5>
+                            <p class="card-text" id="total-income">Rp 0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Pengeluaran</h5>
+                            <p class="card-text" id="total-expense">Rp 0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Saldo Bersih</h5>
+                            <p class="card-text" id="net-balance">Rp 0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafik -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <canvas id="income-expense-chart"></canvas>
+                </div>
+                <div class="col-md-6">
+                    <canvas id="expense-category-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Pencarian/Filter -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="text" id="search-input" class="form-control" placeholder="Cari berdasarkan deskripsi atau kategori">
+                </div>
+                <div class="col-md-6">
+                    <select id="filter-category" class="form-select">
+                        <option value="">Semua Kategori</option>
+                        <!-- Opsi kategori akan diisi oleh JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tabel Entri -->
+            <table class="table table-striped" id="entries-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Jenis</th>
+                        <th>Jumlah</th>
+                        <th>Kategori</th>
+                        <th>Deskripsi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Baris entri akan diisi oleh JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Entri -->
+    <div class="modal fade" id="entry-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title">Tambah Entri</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="entry-form">
+                        <div class="mb-3">
+                            <label for="entry-date" class="form-label">Tanggal</label>
+                            <input type="date" class="form-control" id="entry-date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="entry-type" class="form-label">Jenis</label>
+                            <select class="form-select" id="entry-type" required>
+                                <option value="income">Pemasukan</option>
+                                <option value="expense">Pengeluaran</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="entry-amount" class="form-label">Jumlah</label>
+                            <input type="number" class="form-control" id="entry-amount" min="0" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="entry-category" class="form-label">Kategori</label>
+                            <select class="form-select" id="entry-category" required>
+                                <!-- Opsi kategori akan diisi oleh JS -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="entry-description" class="form-label">Deskripsi</label>
+                            <textarea class="form-control" id="entry-description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- xlsx -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

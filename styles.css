@@ -1,0 +1,27 @@
+/* Gaya tambahan untuk tampilan cetak */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #app-container, #app-container * {
+        visibility: visible;
+    }
+    #app-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+    .navbar, .btn, #login-container {
+        display: none !important;
+    }
+}
+
+/* Gaya umum */
+body {
+    font-family: Arial, sans-serif;
+}
+
+.card-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
